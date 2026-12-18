@@ -2,7 +2,7 @@
 
 ## Roll a new image
 1. Build and push `app` to your registry with a new immutable tag.
-2. Change `app_image` in `terraform/envs/dev` and `terraform apply`. `user_data_replace_on_change` replaces the host; a load balancer in front (see `three-tier-web-architecture`) makes that zero-downtime with two hosts.
+2. Change `app_image` in `terraform/envs/dev` and `terraform apply`. `user_data_replace_on_change` replaces the host; a load balancer in front (see `3-Tier-Web-Application-Architecture`) makes that zero-downtime with two hosts.
 
 ## Get a shell
 `aws ssm start-session --target <instance-id>`; there is no SSH port and no key pair. Session start/stop is logged in CloudTrail.

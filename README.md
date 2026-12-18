@@ -1,4 +1,4 @@
-# terraform-vpc-container-foundation
+# Foundations-Infrastructure-as-Code
 
 Opinionated Terraform baseline for a small AWS platform: a remote-state backend, a three-tier VPC across two availability zones, and a hardened container host that runs a multi-stage, non-root Docker image. Everything is created by Terraform; nothing is clicked together in the console.
 
