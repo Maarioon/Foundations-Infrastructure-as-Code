@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+dnf install -y docker
+systemctl enable --now docker
+
+cat >/etc/systemd/system/app.service <<'UNIT'
+[Unit]
+Description=Containerised app
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+ExecStartPre=-/usr/bin/docker rm -f app
+ExecStart=/usr/bin/docker run --name app --read-only --cap-drop ALL \
+  --security-opt no-new-privileges -p ${container_port}:${container_port} ${image}
+ExecStop=/usr/bin/docker stop app
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now app.service
