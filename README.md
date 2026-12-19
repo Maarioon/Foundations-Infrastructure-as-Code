@@ -1,5 +1,7 @@
 # Foundations-Infrastructure-as-Code
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 Opinionated Terraform baseline for a small AWS platform: a remote-state backend, a three-tier VPC across two availability zones, and a hardened container host that runs a multi-stage, non-root Docker image. Everything is created by Terraform; nothing is clicked together in the console.
 
 ![Architecture](docs/architecture.svg)
